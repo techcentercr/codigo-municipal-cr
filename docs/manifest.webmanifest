@@ -1,0 +1,16 @@
+{
+  "name": "Código Municipal de Costa Rica",
+  "short_name": "Cód. Municipal",
+  "description": "Consulta la Ley N.º 7794 con búsqueda asistida por IA y mapa de conexiones entre artículos. Reformas hasta noviembre de 2025.",
+  "lang": "es-CR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF3FA",
+  "theme_color": "#0B1F3F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

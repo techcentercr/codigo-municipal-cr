@@ -18,6 +18,7 @@ TPL = os.path.join(ROOT, 'scripts', 'plantilla.html')
 OUT = os.path.join(ROOT, 'download', 'codigo-municipal-cr-copia-local.html')
 PWA_SRC = os.path.join(ROOT, 'scripts', 'pwa')
 STAGE_DIST = os.path.join(ROOT, '.zcode-site', 'stage', 'dist')
+DOCS_DIST = os.path.join(ROOT, 'docs')  # carpeta que publica GitHub Pages
 
 d = json.load(open(DATA, encoding='utf-8'))
 meta, titulos, articulos, transitorios = d['meta'], d['titulos'], d['articulos'], d['transitorios']
@@ -79,6 +80,14 @@ for nombre in ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png',
                'icon-maskable-512.png', 'apple-touch-icon.png']:
     shutil.copyfile(os.path.join(PWA_SRC, nombre), os.path.join(STAGE_DIST, nombre))
 print('paquete PWA en', STAGE_DIST, ':', sorted(os.listdir(STAGE_DIST)))
+
+# Sincronizar docs/ (lo que publica GitHub Pages desde la rama main)
+os.makedirs(DOCS_DIST, exist_ok=True)
+shutil.copyfile(OUT, os.path.join(DOCS_DIST, 'index.html'))
+for nombre in ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png',
+               'icon-maskable-512.png', 'apple-touch-icon.png']:
+    shutil.copyfile(os.path.join(PWA_SRC, nombre), os.path.join(DOCS_DIST, nombre))
+print('sitio para GitHub Pages en', DOCS_DIST, ':', sorted(os.listdir(DOCS_DIST)))
 
 # Verificación de cordura del minificado: literales esenciales (los
 # identificadores pueden ser renombrados por bun, las cadenas no)

@@ -13,6 +13,7 @@ scripts/plantilla.html  Plantilla fuente de la página (UI completa + JS)
 scripts/build_local_copy.py  Genera el HTML final inyectando los datos
 scripts/pwa/            Manifiesto, service worker e íconos de la PWA
 scripts/netlify-build/  Paquete de despliegue (index.html + PWA + _headers)
+docs/                   Copia publicada del sitio (la sirve GitHub Pages)
 scripts/mock_ai_server.py  Servidor mock de IA para pruebas locales
 scripts/extract_*.py    Utilidades de migración (extracción desde el PDF/SINALEVI)
 android-build/app/      Fuente de la app Android (WebView): manifiesto, res/ y Java
@@ -24,9 +25,11 @@ android-build/app/      Fuente de la app Android (WebView): manifiesto, res/ y J
 python3 scripts/build_local_copy.py
 ```
 
-Genera `download/codigo-municipal-cr-copia-local.html` (archivo único autocontenido) y sincroniza el paquete PWA en `.zcode-site/stage/dist/`. Requiere Python 3; si está disponible `bun`, minifica CSS/JS (si no, usa el código tal cual).
+Genera `download/codigo-municipal-cr-copia-local.html` (archivo único autocontenido) y sincroniza el paquete PWA en `.zcode-site/stage/dist/` y en `docs/`. Requiere Python 3; si está disponible `bun`, minifica CSS/JS (si no, usa el código tal cual).
 
 Para publicar en Netlify: copia el contenido de `scripts/netlify-build/` (se regenera con el script anterior) a [app.netlify.com/drop](https://app.netlify.com/drop).
+
+Para publicar en GitHub Pages: el repo usa la rama `main`, carpeta `/docs` (Settings → Pages). Cada rebuild regenera `docs/`; al hacer push, Pages lo publica solo en `https://techcentercr.github.io/codigo-municipal-cr/`.
 
 ## Construir la APK (Android)
 
