@@ -1,0 +1,4 @@
+# Netlify: sitio estático puro, sin proceso de build.
+[build]
+  publish = "."
+  command = ""

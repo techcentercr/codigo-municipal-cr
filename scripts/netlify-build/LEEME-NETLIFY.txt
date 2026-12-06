@@ -1,0 +1,67 @@
+PAQUETE PARA NETLIFY — Código Municipal de Costa Rica (Ley N.º 7794)
+====================================================================
+
+Contenido (todo en la raíz del paquete):
+
+  index.html             Sitio completo y autónomo: 204 artículos con comentario
+                         IFAM y pronunciamientos de la PGR en cada ficha,
+                         búsqueda con IA opcional (compatible OpenAI y Google
+                         Gemini; con Gemini basta pegar la clave), conexiones,
+                         transitorios y diseño metálico profesional.
+  manifest.webmanifest   Manifest PWA (instalable en Android/iOS/escritorio).
+  sw.js                  Service worker: caché offline tras la primera visita.
+  icon-192.png           Iconos PWA (bandera de Costa Rica).
+  icon-512.png
+  icon-maskable-512.png
+  apple-touch-icon.png   Icono para iOS.
+  _headers               Cabeceras de caché y seguridad que aplica Netlify.
+  netlify.toml           Configuración mínima (publish = ".").
+  LEEME-NETLIFY.txt      Este archivo.
+
+CÓMO PUBLICAR — tres opciones
+-----------------------------
+
+1) Arrastrar y soltar (la más rápida, sin cuenta previa):
+   - Abre https://app.netlify.com/drop
+   - Arrastra este ZIP (o la carpeta descomprimida) a la zona de Drop.
+   - En segundos queda en línea en https://<nombre-aleatorio>.netlify.app
+   - En Site configuration → Change site name puedes fijar un nombre,
+     p. ej. codigo-municipal-cr → codigo-municipal-cr.netlify.app
+
+2) Netlify CLI:
+     npm i -g netlify-cli
+     netlify login
+     netlify deploy --prod --dir .
+   (ejecutar dentro de la carpeta descomprimida)
+
+3) Git + Netlify:
+   - Sube esta carpeta a un repositorio y conéctalo en Netlify.
+   - Build command: (vacío) · Publish directory: . (lo lee de netlify.toml).
+
+DESPUÉS DE PUBLICAR (opcional, recomendado)
+-------------------------------------------
+
+- El service worker funciona tal cual: la segunda visita es instantánea y
+  el sitio queda disponible sin conexión. Los deep-links de artículos
+  (#/articulo/art-14, #/buscar?q=patentes) se comparten sin configuración.
+- Para que las tarjetas de WhatsApp/Telegram usen tu dominio nuevo, edita
+  en index.html (bloque <head>) las dos líneas og:url y og:image y
+  reemplaza el dominio anterior por tu dominio netlify. Es la única
+  referencia externa del paquete.
+- La PWA se instala desde el menú del navegador («Instalar app» /
+  «Añadir a pantalla de inicio») o descargando el APK incluido aparte.
+
+VERIFICADO ANTES DE ENTREGAR
+----------------------------
+· index.html es la última build (5c43d151…): las 12 mejoras previas (resaltado
+  con tildes, deep-links, límite IA, filtros, impresión, ARIA…), comentarios
+  IFAM en 154 artículos y 744 pronunciamientos de la PGR en 162 artículos
+  (edición IFAM febrero 2024, doc. 24-0050), proveedor IA donde con Gemini
+  los campos de URL y Modelo se ocultan y solo se pide la clave (con
+  detección automática de clave Google AIza…), versión oficial «70 de 70
+  (con reformas hasta abril de 2026)» y tema metálico claro/oscuro.
+· Proveedor Gemini probado en navegador con servidor mock: panel que solo
+  muestra la clave, prueba de conexión y consulta con citas [Art. N];
+  proveedor OpenAI sin regresión (streaming incluido); 375 px sin desbordes.
+· Service worker probado en servidor local: activo y controlando la página.
+· Todos los activos responden 200 y las vistas móviles no desbordan.

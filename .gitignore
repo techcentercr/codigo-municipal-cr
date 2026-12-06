@@ -1,0 +1,25 @@
+# Secretos y configuración local
+.env
+
+# Artefactos generados (build)
+download/
+upload/
+android-build/app/assets/codigo.html
+android-build/build/
+*.idsig
+
+# SDK de Android (~408 MB) y herramientas: no versionar
+android-build/sdk/
+android-build/ecj.jar
+android-build/repo.xml
+
+# Firma de la APK (el script la regenera en cada build)
+android-build/cm.keystore
+
+# Sandbox y temporales
+.zcode-site/
+skills/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
