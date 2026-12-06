@@ -1,0 +1,45 @@
+# Despliegue automático en GitHub Pages (opcional)
+#
+# GitHub solo acepta este archivo si tu token/usuario tiene permiso
+# "Workflows". Para activarlo: copia este archivo a
+# .github/workflows/pages.yml en tu clon y haz push.
+#
+# Sin este archivo, el sitio se publica igualmente desde la interfaz web:
+# Settings → Pages → Source "Deploy from a branch" → Branch main,
+# carpeta /docs (ver README).
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Pages (lo activa si aún no existe)
+        uses: actions/configure-pages@v5
+        with:
+          enabled: true
+      - name: Empaquetar docs/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v4

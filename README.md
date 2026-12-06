@@ -29,7 +29,7 @@ Genera `download/codigo-municipal-cr-copia-local.html` (archivo único autoconte
 
 Para publicar en Netlify: copia el contenido de `scripts/netlify-build/` (se regenera con el script anterior) a [app.netlify.com/drop](https://app.netlify.com/drop).
 
-Para publicar en GitHub Pages: el repo usa la rama `main`, carpeta `/docs` (Settings → Pages). Cada rebuild regenera `docs/`; al hacer push, Pages lo publica solo en `https://techcentercr.github.io/codigo-municipal-cr/`.
+Para publicar en GitHub Pages: en el repo, Settings → Pages → Source «Deploy from a branch» → Branch `main`, carpeta `/docs` → Save. El sitio queda en `https://techcentercr.github.io/codigo-municipal-cr/`. Cada rebuild regenera `docs/`, así que el siguiente push actualiza el sitio. Para despliegue 100 % automático en cada push, copia `scripts/github-pages.yml` a `.github/workflows/pages.yml` (requiere permiso de Workflows en el token).
 
 ## Construir la APK (Android)
 
