@@ -244,6 +244,19 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
   body.imprimir-ficha #modal .notas li,body.imprimir-ficha #modal .refs,body:has(#modal[open]) #modal .notas li,body:has(#modal[open]) #modal .refs{color:#333;opacity:1}
   body.imprimir-ficha #modal .chip,body:has(#modal[open]) #modal .chip{border:1px solid #999;background:#fff;color:#002B7F}
 }
+/* ---- Guías, glosario, favoritos e historial ---- */
+.fila-ls{display:flex;align-items:center;gap:.5rem;margin:.45rem 0;font-size:.85rem;flex-wrap:wrap}
+.etq-ls{color:var(--suave);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.card-guia{border:1px solid var(--borde);border-radius:12px;background:var(--tarjeta);padding:.9rem 1rem;margin:.6rem 0;cursor:pointer;transition:border-color .15s,transform .15s}
+.card-guia:hover,.card-guia:focus-visible{border-color:var(--azul-med);transform:translateY(-1px)}
+.card-guia h3{margin:0 0 .3rem;font-size:1rem;color:var(--texto)}
+.card-guia p{margin:0;font-size:.85rem;color:var(--suave)}
+.sec-guia-sub{margin:1.1rem 0 .45rem;font-size:.9rem;font-weight:700;color:var(--azul-med)}
+#guia-detalle h3{margin:.8rem 0 .4rem;color:var(--texto);font-size:1.15rem}
+.entrada-glosario{border-bottom:1px solid var(--borde);padding:.7rem .1rem}
+.entrada-glosario b{color:var(--texto);font-size:.92rem}
+.entrada-glosario p{margin:.3rem 0 0;font-size:.85rem;color:var(--texto);opacity:.85}
+.entrada-glosario .chips{margin-top:.45rem}
 /* ---- Cuentas de usuario ---- */
 .btn-cab[hidden],.btn-mini[hidden]{display:none!important}
 .ico-a{display:inline-block;width:15px;text-align:center;font-weight:800;font-size:.95rem;line-height:1;letter-spacing:0}
@@ -303,6 +316,9 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
   <button id="tab-buscar" class="activa" type="button" role="tab" aria-selected="true" aria-controls="sec-buscar" tabindex="0">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     Buscar con IA</button>
+  <button id="tab-guias" type="button" role="tab" aria-selected="false" aria-controls="sec-guias" tabindex="-1">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Guías</button>
   <button id="tab-conexiones" type="button" role="tab" aria-selected="false" aria-controls="sec-conexiones" tabindex="-1">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
     Conexiones</button>
@@ -320,6 +336,8 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
     <input id="entrada" type="search" placeholder="Escribe una pregunta o palabra clave…" autocomplete="off" aria-label="Buscar en el código">
     <button id="btn-buscar" type="button">Buscar</button>
   </div>
+  <div id="fila-historial" class="fila-ls oculto"><span class="etq-ls">Recientes:</span><span id="chips-historial" class="chips"></span><button class="btn-mini" id="btn-borrar-historial" type="button">Borrar</button></div>
+  <div id="fila-favoritos" class="fila-ls oculto"><span class="etq-ls">Favoritos:</span><span id="chips-favoritos" class="chips"></span></div>
   <p class="ayuda">Con una API key configurada, la IA responde citando artículos [Art. N] con base en el texto del código. Sin clave, se muestra un resumen local con los artículos pertinentes.</p>
   <div class="fila-modo">
     <span id="chip-modo" class="chip-modo">Modo local · sin API key</span>
@@ -330,6 +348,19 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
   <div id="respuesta-ia" class="respuesta-ia oculto"></div>
   <div id="fuentes" class="fuentes-titulo oculto"></div>
   <div id="resultados"></div>
+</section>
+<section id="sec-guias" class="oculto" role="tabpanel" aria-labelledby="tab-guias">
+  <div id="guia-lista">
+    <p class="ayuda">Rutas guiadas por el código para conocer el funcionamiento municipal sin leerlo entero: cada guía agrupa los artículos clave por tema, en lenguaje sencillo. Al final, un glosario con los términos más usados.</p>
+    <div id="tarjetas-guias"></div>
+    <h4 style="margin:1.6rem 0 .2rem;color:var(--azul-med)">Glosario municipal</h4>
+    <input id="filtro-glosario" type="search" placeholder="Filtrar términos del glosario…" autocomplete="off" aria-label="Filtrar términos del glosario" style="width:100%;max-width:420px;display:block;margin:.3rem 0 .8rem">
+    <div id="lista-glosario"></div>
+  </div>
+  <div id="guia-detalle" class="oculto">
+    <button class="btn-mini" id="btn-volver-guias" type="button">← Volver a las guías</button>
+    <div id="guia-detalle-cuerpo"></div>
+  </div>
 </section>
 <section id="sec-conexiones" class="oculto" role="tabpanel" aria-labelledby="tab-conexiones">
   <div class="estad-conex" id="estad-conex"></div>
@@ -446,9 +477,11 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
   </div>
 </dialog>
 <script id="datos" type="application/json">__DATOS__</script>
+<script id="guias-datos" type="application/json">__GUIAS__</script>
 <script>
 'use strict';
 const D = JSON.parse(document.getElementById('datos').textContent);
+const GG = JSON.parse(document.getElementById('guias-datos').textContent);
 const ART = D.articulos, TIT = D.titulos, TRANS = D.transitorios;
 const POR_ID = Object.fromEntries(ART.map(a => [a.id, a]));
 const TRANS_POR_ID = Object.fromEntries(TRANS.map(t => [t.id, t]));
@@ -945,6 +978,7 @@ async function buscar(desdeRuta){
   const conPuntaje = ART.map(a => ({ a: a, p: puntaje(a, terminos) })).filter(r => r.p > 0)
     .sort((x, y) => y.p - x.p);
   ultimosConPuntaje = conPuntaje; ultimosTerminos = terminos; ultimaConsulta = q;
+  registrarHistorial(q);
   const lista = filtrarVigentes(conPuntaje);
   if (sinos.length) document.getElementById('sinonimos').textContent = 'Términos equivalentes usados: ' + sinos.join(', ') + '.';
   if (!lista.length){
@@ -962,7 +996,7 @@ async function buscar(desdeRuta){
   else respuestaLocal(fuentes, sinos);
 }
 /* ---------- navegación y rutas (deep-links) ---------- */
-const PESTANAS = ['buscar', 'conexiones', 'articulos', 'transitorios'];
+const PESTANAS = ['buscar', 'guias', 'conexiones', 'articulos', 'transitorios'];
 function verPestana(n){
   for (const s of PESTANAS){
     const activo = s === n;
@@ -1264,6 +1298,7 @@ function abrirArt(id){
   }
   if (!nc && !(a.relacionados || []).length) h += '<div class="refs">Sin conexiones registradas para este artículo.</div>';
   h += '<div class="acciones-art">' +
+    '<button class="btn-mini" data-favorito="' + a.id + '" type="button">' + (esFavorito(a.id) ? '★ Quitar de favoritos' : '☆ Guardar en favoritos') + '</button>' +
     '<button class="btn-mini ia" data-preguntar="' + a.id + '" type="button">Preguntar a la IA sobre este artículo</button>' +
     '<button class="btn-mini" data-ver-conex="' + a.id + '" type="button">⇄ Ver mapa de conexiones</button>' +
     '<button class="btn-mini" data-copiar-enlace="' + a.id + '" type="button">Copiar enlace</button>' +
@@ -1320,6 +1355,12 @@ document.addEventListener('click', function(e){
   if (art){ abrirArt(art.dataset.art); return; }
   const ref = el.closest('[data-ref]');
   if (ref){ abrirArtPorNumero(ref.dataset.ref); return; }
+  const guia = el.closest('[data-guia]');
+  if (guia){ verGuia(guia.dataset.guia); return; }
+  const fav = el.closest('[data-favorito]');
+  if (fav){ toggleFavorito(fav.dataset.favorito); return; }
+  const hist = el.closest('[data-hist]');
+  if (hist){ ejecutarHistorial(hist.dataset.hist); return; }
   if (el.closest('[data-detener]')){ if (controlIA) controlIA.abort(); return; }
   const elim = el.closest('[data-eliminar-usu]');
   if (elim){ eliminarUsuario(elim.getAttribute('data-eliminar-usu')); return; }
@@ -1606,6 +1647,120 @@ document.getElementById('btn-tamano').addEventListener('click', function(){
   try { localStorage.setItem(LS_TAMANO, String(nivelTexto)); } catch (e) {}
   aplicarTamanoTexto();
 });
+/* ---------- Guías temáticas, glosario, favoritos e historial ---------- */
+const GUIAS = GG.guias || [];
+const GLOSARIO = GG.glosario || [];
+function renderGuias(){
+  document.getElementById('tarjetas-guias').innerHTML = GUIAS.map(function(g){
+    const n = g.secciones.reduce(function(t, s){ return t + s.arts.length; }, 0);
+    return '<div class="card-guia" role="button" tabindex="0" data-guia="' + g.id + '">' +
+      '<h3>' + esc(g.titulo) + '</h3><p>' + n + (n === 1 ? ' artículo clave' : ' artículos clave') + ' del código</p></div>';
+  }).join('');
+}
+function verGuia(id){
+  const g = GUIAS.find(function(x){ return x.id === id; });
+  if (!g) return;
+  let h = '<h3>' + esc(g.titulo) + '</h3><p class="refs" style="font-size:.9rem;opacity:.9">' + esc(g.intro) + '</p>';
+  g.secciones.forEach(function(s){
+    const chips = s.arts.map(function(id2){
+      const b = POR_ID[id2];
+      if (!b) return '';
+      return '<button class="chip" data-art="' + id2 + '" type="button">' + esc('Art. ' + b.numero + (b.sufijo ? '-' + b.sufijo : '')) +
+        ' <span class="mini">' + esc((b.tema || '').slice(0, 34)) + '</span></button>';
+    }).join('');
+    if (chips) h += '<div class="sec-guia-sub">' + esc(s.subtitulo) + '</div><div class="chips">' + chips + '</div>';
+  });
+  document.getElementById('guia-detalle-cuerpo').innerHTML = h;
+  document.getElementById('guia-lista').classList.add('oculto');
+  document.getElementById('guia-detalle').classList.remove('oculto');
+  window.scrollTo(0, 0);
+}
+function listarGuias(){
+  document.getElementById('guia-detalle').classList.add('oculto');
+  document.getElementById('guia-lista').classList.remove('oculto');
+  window.scrollTo(0, 0);
+}
+function renderGlosario(){
+  document.getElementById('lista-glosario').innerHTML = GLOSARIO.map(function(t){
+    const chips = (t.arts || []).map(function(id2){
+      const b = POR_ID[id2];
+      if (!b) return '';
+      return '<button class="chip" data-art="' + id2 + '" type="button">' + esc('Art. ' + b.numero + (b.sufijo ? '-' + b.sufijo : '')) + '</button>';
+    }).join('');
+    return '<div class="entrada-glosario" data-glosa="' + esc(norm(t.termino + ' ' + t.def)) + '"><b>' + esc(t.termino) + '</b><p>' + esc(t.def) + '</p>' +
+      (chips ? '<div class="chips">' + chips + '</div>' : '') + '</div>';
+  }).join('');
+}
+document.getElementById('filtro-glosario').addEventListener('input', function(){
+  const f = norm(this.value);
+  document.querySelectorAll('#lista-glosario .entrada-glosario').forEach(function(n2){
+    n2.style.display = (!f || (n2.getAttribute('data-glosa') || '').indexOf(f) !== -1) ? '' : 'none';
+  });
+});
+document.getElementById('btn-volver-guias').addEventListener('click', listarGuias);
+/* favoritos (por navegador) */
+const LS_FAV = 'cm_cr_favoritos';
+let favoritos = [];
+try { favoritos = JSON.parse(localStorage.getItem(LS_FAV) || '[]') || []; } catch (eF) { favoritos = []; }
+if (!Array.isArray(favoritos)) favoritos = [];
+function esFavorito(id){ return favoritos.indexOf(id) !== -1; }
+function renderFavoritos(){
+  const fila = document.getElementById('fila-favoritos');
+  const cont = document.getElementById('chips-favoritos');
+  if (!favoritos.length){ fila.classList.add('oculto'); cont.innerHTML = ''; return; }
+  cont.innerHTML = favoritos.map(function(id2){
+    const b = POR_ID[id2];
+    if (!b) return '';
+    return '<button class="chip" data-art="' + id2 + '" type="button">' + esc('Art. ' + b.numero + (b.sufijo ? '-' + b.sufijo : '')) + '</button>';
+  }).join('');
+  fila.classList.remove('oculto');
+}
+function actualizarBotonFavorito(id){
+  const b = document.querySelector('[data-favorito="' + id + '"]');
+  if (b) b.textContent = esFavorito(id) ? '★ Quitar de favoritos' : '☆ Guardar en favoritos';
+}
+function toggleFavorito(id){
+  const i = favoritos.indexOf(id);
+  if (i === -1){ favoritos.unshift(id); avisoToast('Artículo guardado en favoritos.'); }
+  else { favoritos.splice(i, 1); avisoToast('Artículo quitado de favoritos.'); }
+  try { localStorage.setItem(LS_FAV, JSON.stringify(favoritos)); } catch (eF) {}
+  renderFavoritos();
+  actualizarBotonFavorito(id);
+}
+/* historial de búsquedas */
+const LS_HIST = 'cm_cr_historial';
+let historial = [];
+try { historial = JSON.parse(localStorage.getItem(LS_HIST) || '[]') || []; } catch (eH) { historial = []; }
+if (!Array.isArray(historial)) historial = [];
+function registrarHistorial(q){
+  q = String(q || '').trim(); if (!q) return;
+  const i = historial.indexOf(q);
+  if (i !== -1) historial.splice(i, 1);
+  historial.unshift(q);
+  if (historial.length > 8) historial.length = 8;
+  try { localStorage.setItem(LS_HIST, JSON.stringify(historial)); } catch (eH) {}
+  renderHistorial();
+}
+function renderHistorial(){
+  const fila = document.getElementById('fila-historial');
+  const cont = document.getElementById('chips-historial');
+  if (!historial.length){ fila.classList.add('oculto'); cont.innerHTML = ''; return; }
+  cont.innerHTML = historial.map(function(q){
+    return '<button class="chip" data-hist="' + esc(q) + '" type="button">' + esc(q) + '</button>';
+  }).join('');
+  fila.classList.remove('oculto');
+}
+function ejecutarHistorial(q){
+  document.getElementById('entrada').value = q;
+  verPestana('buscar');
+  buscar();
+}
+document.getElementById('btn-borrar-historial').addEventListener('click', function(){
+  historial = [];
+  try { localStorage.removeItem(LS_HIST); } catch (eH) {}
+  renderHistorial();
+  avisoToast('Historial de búsquedas borrado.');
+});
 /* ---------- PWA y preconnect (solo activos con servidor web) ---------- */
 function preconectarIA(){
   const c = leerConfig();
@@ -1636,6 +1791,10 @@ actualizarChipModo();
 asegurarAdmin();
 actualizarSesionUI();
 aplicarTamanoTexto();
+renderGuias();
+renderGlosario();
+renderFavoritos();
+renderHistorial();
 document.getElementById('chk-vigentes').checked = soloVigentes;
 document.getElementById('chk-vigentes-busqueda').checked = soloVigentes;
 preconectarIA();

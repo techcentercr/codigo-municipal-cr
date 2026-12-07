@@ -28,6 +28,11 @@ n_citas = sum(len(a.get('citas') or []) for a in articulos)
 # "<" seguido de "/" no debe aparecer dentro del bloque <script> de datos
 payload = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
+# Guías temáticas y glosario (generados por scripts/generar_guias.py)
+RUTA_GUIAS = os.path.join(ROOT, 'site-src', 'data', 'guias_glosario.json')
+guias_d = json.load(open(RUTA_GUIAS, encoding='utf-8'))
+payload_guias = json.dumps(guias_d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
 def minificar(codigo, ext):
     """Minifica con bun build; devuelve el original si bun no está o falla."""
     try:
@@ -67,7 +72,8 @@ out = (tpl
   .replace('__N_CAP__', str(sum(len(t['capitulos']) for t in titulos)))
   .replace('__N_TRANS__', str(len(transitorios)))
   .replace('__VERSION__', meta['version'])
-  .replace('__DATOS__', payload))
+  .replace('__DATOS__', payload)
+  .replace('__GUIAS__', payload_guias))
 
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(out)

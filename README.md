@@ -1,6 +1,6 @@
 # Código Municipal de Costa Rica — Sitio + PWA + App Android
 
-Sitio estático de una sola página con el texto íntegro del **Código Municipal de Costa Rica (Ley N.º 7794, con reformas hasta abril de 2026)**: 204 artículos (193 vigentes), comentarios oficiales del IFAM (edición febrero 2024, doc. 24-0050) y pronunciamientos de la Procuraduría General de la República. Incluye búsqueda con IA por API key, tema metálico claro/oscuro, tamaño de letra ajustable en tres niveles, instalación como PWA, cuentas de usuario con cuenta administradora y una app Android WebView generada desde el mismo HTML.
+Sitio estático de una sola página con el texto íntegro del **Código Municipal de Costa Rica (Ley N.º 7794, con reformas hasta abril de 2026)**: 204 artículos (193 vigentes), comentarios oficiales del IFAM (edición febrero 2024, doc. 24-0050) y pronunciamientos de la Procuraduría General de la República. Incluye búsqueda con IA por API key, tema metálico claro/oscuro, tamaño de letra ajustable en tres niveles, guías temáticas ciudadanas con glosario municipal, favoritos e historial de búsquedas, instalación como PWA, cuentas de usuario con cuenta administradora y una app Android WebView generada desde el mismo HTML.
 
 **Demo de publicación**: el paquete listo para arrastrar a [Netlify Drop](https://app.netlify.com/drop) está en `scripts/netlify-build/`.
 
