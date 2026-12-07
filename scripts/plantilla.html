@@ -244,6 +244,16 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
   body.imprimir-ficha #modal .notas li,body.imprimir-ficha #modal .refs,body:has(#modal[open]) #modal .notas li,body:has(#modal[open]) #modal .refs{color:#333;opacity:1}
   body.imprimir-ficha #modal .chip,body:has(#modal[open]) #modal .chip{border:1px solid #999;background:#fff;color:#002B7F}
 }
+/* ---- Cuentas de usuario ---- */
+.btn-cab[hidden],.btn-mini[hidden]{display:none!important}
+.tabs-sesion{display:flex;gap:.4rem;margin:.2rem 0 1rem}
+.tabs-sesion button{flex:1;border:1px solid var(--borde);background:var(--tarjeta);color:var(--suave);border-radius:9px;padding:.55rem;font-weight:600;font-size:.85rem;cursor:pointer}
+.tabs-sesion button.activa{background:var(--azul-btn);color:#fff;border-color:var(--azul-btn)}
+.fila-usu{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .15rem;border-bottom:1px solid var(--borde);font-size:.85rem}
+.fila-usu b{color:var(--texto)}
+.etq-admin{display:inline-block;font-size:.66rem;font-weight:700;color:var(--azul-med);border:1px solid var(--borde);border-radius:99px;padding:.08rem .5rem;margin-left:.45rem;vertical-align:1px}
+#sesion-estado.ok{color:#2E9E63}
+#sesion-estado.mal{color:var(--rojo)}
 </style>
 </head>
 <body>
@@ -261,9 +271,17 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
         <svg id="ico-sol" class="oculto" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         <span class="txt" id="txt-tema">Oscuro</span>
       </button>
-      <button class="btn-cab" data-abrir-config type="button" aria-label="Configurar búsqueda con IA">
+      <button class="btn-cab" id="btn-config" data-abrir-config type="button" hidden aria-label="Configurar búsqueda con IA (solo administrador)">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span class="txt">IA · API key</span>
+      </button>
+      <button class="btn-cab" id="btn-usuarios" type="button" hidden aria-label="Administrar cuentas de usuario (solo administrador)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="txt">Usuarios</span>
+      </button>
+      <button class="btn-cab" id="btn-sesion" type="button" aria-label="Iniciar sesión o crear cuenta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="txt" id="txt-sesion">Ingresar</span>
       </button>
     </div>
   </div>
@@ -300,7 +318,7 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
   <p class="ayuda">Con una API key configurada, la IA responde citando artículos [Art. N] con base en el texto del código. Sin clave, se muestra un resumen local con los artículos pertinentes.</p>
   <div class="fila-modo">
     <span id="chip-modo" class="chip-modo">Modo local · sin API key</span>
-    <button class="btn-mini" data-abrir-config type="button">Configurar IA</button>
+    <button class="btn-mini" id="btn-config-busqueda" data-abrir-config type="button" hidden>Configurar IA</button>
     <label class="chk-vigentes chk-busqueda"><input type="checkbox" id="chk-vigentes-busqueda"> Solo vigentes</label>
   </div>
   <p class="sinonimos" id="sinonimos"></p>
@@ -375,6 +393,51 @@ html[data-tema="claro"] .toast{background:#0B1F3F}
     </div>
     <p id="cfg-estado"></p>
     <p class="nota-mini">Si eliges «Google Gemini», los campos de URL y Modelo desaparecen: el sitio usa la URL oficial de Google y el modelo automáticamente — <b>solo pega tu clave</b> (<code>AIza…</code>). Con «Compatible OpenAI» sí se piden URL, clave y modelo (OpenAI, Groq, OpenRouter, z.ai, Ollama/LM Studio…). El proveedor debe permitir llamadas desde el navegador (CORS).</p>
+  </div>
+</dialog>
+<dialog id="modal-sesion" aria-modal="true">
+  <div class="cabeza-modal">
+    <h2 id="titulo-sesion">Ingresar</h2>
+    <button class="cerrar" data-cerrar-sesion type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="cuerpo-modal">
+    <div class="tabs-sesion" role="tablist" aria-label="Ingresar o crear cuenta">
+      <button id="tab-ingresar" class="activa" type="button">Ingresar</button>
+      <button id="tab-crear" type="button">Crear cuenta</button>
+    </div>
+    <form id="form-ingresar" novalidate>
+      <label class="campo">Usuario
+        <input id="lin-usu" type="text" autocomplete="username" spellcheck="false" autocapitalize="none">
+      </label>
+      <label class="campo">Contraseña
+        <input id="lin-clave" type="password" autocomplete="current-password">
+      </label>
+      <button class="btn primario" type="submit">Ingresar</button>
+    </form>
+    <form id="form-crear" novalidate hidden>
+      <label class="campo">Nombre de usuario (3-20: letras, números, . _ -)
+        <input id="nue-usu" type="text" autocomplete="username" spellcheck="false" autocapitalize="none" maxlength="20">
+      </label>
+      <label class="campo">Contraseña (mínimo 6 caracteres)
+        <input id="nue-clave" type="password" autocomplete="new-password">
+      </label>
+      <label class="campo">Repita la contraseña
+        <input id="nue-clave2" type="password" autocomplete="new-password">
+      </label>
+      <button class="btn primario" type="submit">Crear cuenta e ingresar</button>
+    </form>
+    <p id="sesion-estado"></p>
+    <p class="nota-mini">Las cuentas se guardan únicamente en este navegador (localStorage) y la contraseña se almacena como hash SHA-256 con sal aleatoria, nunca en texto plano. La cuenta <b>admin</b> es la única con acceso a la configuración de IA y a la gestión de usuarios.</p>
+  </div>
+</dialog>
+<dialog id="modal-usuarios" aria-modal="true">
+  <div class="cabeza-modal">
+    <h2>Usuarios registrados</h2>
+    <button class="cerrar" data-cerrar-usuarios type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="cuerpo-modal">
+    <div id="lista-usuarios"></div>
+    <p class="nota-mini">Las cuentas viven en este navegador. El botón Eliminar borra la cuenta (la cuenta <b>admin</b> no se puede eliminar).</p>
   </div>
 </dialog>
 <script id="datos" type="application/json">__DATOS__</script>
@@ -492,6 +555,13 @@ function leerConfig(){
   return null;
 }
 function abrirConfig(){
+  if (!esAdmin()){
+    abrirSesion('ingresar');
+    const st = document.getElementById('sesion-estado');
+    st.textContent = 'La configuración de IA es exclusiva del administrador. Ingresa con la cuenta admin.';
+    st.className = 'mal';
+    return;
+  }
   const c = leerConfig() || {};
   document.getElementById('cfg-proveedor').value = c.proveedor || 'openai';
   actualizarPlaceholders();
@@ -1246,8 +1316,12 @@ document.addEventListener('click', function(e){
   const ref = el.closest('[data-ref]');
   if (ref){ abrirArtPorNumero(ref.dataset.ref); return; }
   if (el.closest('[data-detener]')){ if (controlIA) controlIA.abort(); return; }
+  const elim = el.closest('[data-eliminar-usu]');
+  if (elim){ eliminarUsuario(elim.getAttribute('data-eliminar-usu')); return; }
   if (el.closest('[data-abrir-config]')){ abrirConfig(); return; }
   if (el.closest('[data-cerrar-config]')){ document.getElementById('modal-config').close(); return; }
+  if (el.closest('[data-cerrar-sesion]')){ document.getElementById('modal-sesion').close(); return; }
+  if (el.closest('[data-cerrar-usuarios]')){ document.getElementById('modal-usuarios').close(); return; }
   if (el.closest('[data-cerrar-modal]')){ cerrarModal(); return; }
   const preg = el.closest('[data-preguntar]');
   if (preg){
@@ -1332,10 +1406,181 @@ document.getElementById('btn-guardar').addEventListener('click', guardarConfig);
 document.getElementById('btn-borrar').addEventListener('click', borrarConfig);
 document.getElementById('btn-probar').addEventListener('click', probarConexion);
 document.getElementById('cfg-proveedor').addEventListener('change', actualizarPlaceholders);
-for (const id of ['modal', 'modal-config']){
+document.getElementById('btn-sesion').addEventListener('click', function(){
+  const u = usuarioActual();
+  if (u){ if (confirm('¿Cerrar la sesión de «' + u + '»?')) salirSesion(); }
+  else abrirSesion('ingresar');
+});
+document.getElementById('btn-usuarios').addEventListener('click', function(){
+  if (!esAdmin()) return;
+  renderUsuarios();
+  document.getElementById('modal-usuarios').showModal();
+});
+document.getElementById('tab-ingresar').addEventListener('click', function(){ abrirSesion('ingresar'); });
+document.getElementById('tab-crear').addEventListener('click', function(){ abrirSesion('crear'); });
+document.getElementById('form-ingresar').addEventListener('submit', ingresarSubmit);
+document.getElementById('form-crear').addEventListener('submit', crearSubmit);
+for (const id of ['modal', 'modal-config', 'modal-sesion', 'modal-usuarios']){
   document.getElementById(id).addEventListener('click', function(e){
     if (e.target === this) this.close();
   });
+}
+/* ---------- Cuentas de usuario ---------- */
+const LS_CUENTAS = 'cm_cr_cuentas', LS_SESION = 'cm_cr_sesion';
+const SAL_ADMIN = 'cmcr-admin-sal-v1';
+const HASH_ADMIN = '45dc90c0151326ea97106431acebc8931fe29ff19ade56db198d883eaa298785';
+let cuentas = {};
+try { cuentas = JSON.parse(localStorage.getItem(LS_CUENTAS) || '{}') || {}; } catch (e) { cuentas = {}; }
+let sesionActiva = null;
+try { sesionActiva = localStorage.getItem(LS_SESION) || null; } catch (e) {}
+if (sesionActiva && (!cuentas[sesionActiva] || typeof cuentas[sesionActiva] !== 'object')) sesionActiva = null;
+function guardarCuentas(){
+  try { localStorage.setItem(LS_CUENTAS, JSON.stringify(cuentas)); } catch (e) {}
+}
+function asegurarAdmin(){
+  if (!cuentas['admin']){
+    cuentas['admin'] = { sal: SAL_ADMIN, hash: HASH_ADMIN, creado: '', admin: true, fija: true };
+    guardarCuentas();
+  }
+}
+function usuarioActual(){ return sesionActiva && cuentas[sesionActiva] ? sesionActiva : null; }
+function esAdmin(){ const u = usuarioActual(); return !!(u && cuentas[u] && cuentas[u].admin); }
+function sha256Fallback(bytes){
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+             0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+             0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+             0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+             0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+             0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+             0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+             0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l = bytes.length;
+  const con = (((l + 8) >> 6) + 1) << 6;
+  const m = new Uint8Array(con);
+  m.set(bytes);
+  m[l] = 0x80;
+  const bits = l * 8;
+  m[con - 4] = (bits >>> 24) & 255; m[con - 3] = (bits >>> 16) & 255; m[con - 2] = (bits >>> 8) & 255; m[con - 1] = bits & 255;
+  const w = new Array(64);
+  const rr = function(x, n){ return (x >>> n) | (x << (32 - n)); };
+  for (let o = 0; o < con; o += 64){
+    for (let i = 0; i < 16; i++) w[i] = (m[o + 4*i] << 24) | (m[o + 4*i + 1] << 16) | (m[o + 4*i + 2] << 8) | m[o + 4*i + 3];
+    for (let i = 16; i < 64; i++){
+      const s0 = rr(w[i-15], 7) ^ rr(w[i-15], 18) ^ (w[i-15] >>> 3);
+      const s1 = rr(w[i-2], 17) ^ rr(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e2 = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++){
+      const S1 = rr(e2, 6) ^ rr(e2, 11) ^ rr(e2, 25);
+      const ch = (e2 & f) ^ (~e2 & g);
+      const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+      const mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) | 0;
+      h = g; g = f; f = e2; e2 = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e2) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(function(x){ return (x >>> 0).toString(16).padStart(8, '0'); }).join('');
+}
+async function sha256Hex(texto){
+  const bytes = new TextEncoder().encode(texto);
+  if (window.crypto && crypto.subtle && crypto.subtle.digest){
+    try {
+      const d = await crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(d)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+    } catch (e) {}
+  }
+  return sha256Fallback(bytes);
+}
+function salAleatoria(){
+  const b = new Uint8Array(8);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+  else for (let i = 0; i < 8; i++) b[i] = Math.floor(Math.random() * 256);
+  return Array.from(b).map(function(x){ return x.toString(16).padStart(2, '0'); }).join('');
+}
+function actualizarSesionUI(){
+  const u = usuarioActual();
+  document.getElementById('txt-sesion').textContent = u ? 'Salir · ' + u : 'Ingresar';
+  document.getElementById('btn-sesion').setAttribute('aria-label', u ? 'Cerrar sesión de ' + u : 'Iniciar sesión o crear cuenta');
+  const esA = esAdmin();
+  document.getElementById('btn-config').hidden = !esA;
+  document.getElementById('btn-config-busqueda').hidden = !esA;
+  document.getElementById('btn-usuarios').hidden = !esA;
+}
+function abrirSesion(modo){
+  document.getElementById('form-ingresar').hidden = modo !== 'ingresar';
+  document.getElementById('form-crear').hidden = modo !== 'crear';
+  document.getElementById('tab-ingresar').classList.toggle('activa', modo === 'ingresar');
+  document.getElementById('tab-crear').classList.toggle('activa', modo === 'crear');
+  document.getElementById('titulo-sesion').textContent = modo === 'crear' ? 'Crear cuenta' : 'Ingresar';
+  document.getElementById('modal-sesion').showModal();
+}
+function iniciarSesion(u){
+  sesionActiva = u;
+  try { localStorage.setItem(LS_SESION, u); } catch (e) {}
+  actualizarSesionUI();
+  document.getElementById('modal-sesion').close();
+}
+function salirSesion(){
+  sesionActiva = null;
+  try { localStorage.removeItem(LS_SESION); } catch (e) {}
+  actualizarSesionUI();
+  const mc = document.getElementById('modal-config');
+  if (mc.open) mc.close();
+  const mu = document.getElementById('modal-usuarios');
+  if (mu.open) mu.close();
+}
+async function ingresarSubmit(e){
+  e.preventDefault();
+  const st = document.getElementById('sesion-estado');
+  const u = document.getElementById('lin-usu').value.trim().toLowerCase();
+  const p = document.getElementById('lin-clave').value;
+  if (!u || !p){ st.textContent = 'Escribe tu usuario y tu contraseña.'; st.className = 'mal'; return; }
+  const cta = cuentas[u];
+  if (!cta || typeof cta !== 'object'){ st.textContent = 'No existe una cuenta con ese nombre en este navegador.'; st.className = 'mal'; return; }
+  const h = await sha256Hex(cta.sal + ':' + p);
+  if (h !== cta.hash){ st.textContent = 'Contraseña incorrecta.'; st.className = 'mal'; return; }
+  st.textContent = ''; st.className = '';
+  iniciarSesion(u);
+}
+async function crearSubmit(e){
+  e.preventDefault();
+  const st = document.getElementById('sesion-estado');
+  const u = document.getElementById('nue-usu').value.trim().toLowerCase();
+  const p1 = document.getElementById('nue-clave').value;
+  const p2 = document.getElementById('nue-clave2').value;
+  if (!/^[a-z0-9._-]{3,20}$/.test(u)){ st.textContent = 'Nombre de usuario inválido: 3-20 caracteres entre letras, números, punto, guion o guion bajo.'; st.className = 'mal'; return; }
+  if (u === 'admin'){ st.textContent = 'El nombre «admin» está reservado para la cuenta administradora.'; st.className = 'mal'; return; }
+  if (cuentas[u]){ st.textContent = 'Ya existe una cuenta con ese nombre en este navegador.'; st.className = 'mal'; return; }
+  if (p1.length < 6){ st.textContent = 'La contraseña debe tener al menos 6 caracteres.'; st.className = 'mal'; return; }
+  if (p1 !== p2){ st.textContent = 'Las contraseñas no coinciden.'; st.className = 'mal'; return; }
+  const sal = salAleatoria();
+  cuentas[u] = { sal: sal, hash: await sha256Hex(sal + ':' + p1), creado: new Date().toISOString().slice(0, 10), admin: false };
+  guardarCuentas();
+  iniciarSesion(u);
+}
+function eliminarUsuario(u){
+  if (!esAdmin() || !cuentas[u] || cuentas[u].admin) return;
+  if (!confirm('¿Eliminar la cuenta «' + u + '»? Podrá volver a crearse después.')) return;
+  delete cuentas[u];
+  guardarCuentas();
+  if (sesionActiva === u) salirSesion();
+  renderUsuarios();
+}
+function renderUsuarios(){
+  const cont = document.getElementById('lista-usuarios');
+  const nombres = Object.keys(cuentas).sort();
+  cont.innerHTML = nombres.map(function(u){
+    const c = cuentas[u] || {};
+    const etq = c.admin ? '<span class="etq-admin">Administrador</span>' : '';
+    const fecha = c.creado ? ' · desde ' + c.creado : '';
+    const bot = c.admin ? '' : '<button class="btn-mini" data-eliminar-usu="' + u + '" type="button">Eliminar</button>';
+    return '<div class="fila-usu"><span><b>' + u + '</b>' + etq + '<span style="color:var(--suave)">' + fecha + '</span></span>' + bot + '</div>';
+  }).join('') || '<p class="nota-mini">Aún no hay cuentas registradas.</p>';
 }
 /* ---------- PWA y preconnect (solo activos con servidor web) ---------- */
 function preconectarIA(){
@@ -1364,6 +1609,8 @@ arbol();
 transitoriosVer();
 iniciarConex();
 actualizarChipModo();
+asegurarAdmin();
+actualizarSesionUI();
 document.getElementById('chk-vigentes').checked = soloVigentes;
 document.getElementById('chk-vigentes-busqueda').checked = soloVigentes;
 preconectarIA();

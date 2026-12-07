@@ -1,6 +1,6 @@
 # Código Municipal de Costa Rica — Sitio + PWA + App Android
 
-Sitio estático de una sola página con el texto íntegro del **Código Municipal de Costa Rica (Ley N.º 7794, con reformas hasta abril de 2026)**: 204 artículos (193 vigentes), comentarios oficiales del IFAM (edición febrero 2024, doc. 24-0050) y pronunciamientos de la Procuraduría General de la República. Incluye búsqueda con IA por API key, tema metálico claro/oscuro, instalación como PWA y una app Android WebView generada desde el mismo HTML.
+Sitio estático de una sola página con el texto íntegro del **Código Municipal de Costa Rica (Ley N.º 7794, con reformas hasta abril de 2026)**: 204 artículos (193 vigentes), comentarios oficiales del IFAM (edición febrero 2024, doc. 24-0050) y pronunciamientos de la Procuraduría General de la República. Incluye búsqueda con IA por API key, tema metálico claro/oscuro, instalación como PWA, cuentas de usuario con cuenta administradora y una app Android WebView generada desde el mismo HTML.
 
 **Demo de publicación**: el paquete listo para arrastrar a [Netlify Drop](https://app.netlify.com/drop) está en `scripts/netlify-build/`.
 
@@ -14,6 +14,8 @@ scripts/build_local_copy.py  Genera el HTML final inyectando los datos
 scripts/pwa/            Manifiesto, service worker e íconos de la PWA
 scripts/netlify-build/  Paquete de despliegue (index.html + PWA + _headers)
 docs/                   Copia publicada del sitio (la sirve GitHub Pages)
+scripts/github-pages.yml  Workflow opcional de despliegue automático en Pages
+scripts/test_sha256_fallback.js  Prueba del hash de contraseñas contra Node
 scripts/mock_ai_server.py  Servidor mock de IA para pruebas locales
 scripts/extract_*.py    Utilidades de migración (extracción desde el PDF/SINALEVI)
 android-build/app/      Fuente de la app Android (WebView): manifiesto, res/ y Java
@@ -42,12 +44,23 @@ El script usa `android-build/sdk/` (build-tools 34, ~408 MB, **no incluido en el
 
 ## Búsqueda con IA (opcional, por API key)
 
-El botón **IA · API key** abre un panel de configuración guardado en `localStorage`:
+El botón **IA · API key** —visible únicamente para la cuenta administradora— abre un panel de configuración guardado en `localStorage`:
 
 - **Google Gemini**: solo se pega la clave (los campos de URL y modelo se ocultan; el sitio usa la URL oficial `generativelanguage.googleapis.com/v1beta` y el modelo automáticamente). Una clave que empieza con `AIza` activa Gemini sola.
 - **Compatible OpenAI** (`/chat/completions`): URL base, clave y modelo (OpenAI, Groq, OpenRouter, z.ai, Ollama/LM Studio…).
 
 La clave nunca queda escrita en el código y se envía únicamente al proveedor elegido. Sin clave, el buscador funciona en modo local (ranking por sinónimos, sin IA).
+
+## Cuentas de usuario
+
+El botón **Ingresar** (encabezado) abre el panel de cuentas con dos pestañas: **Ingresar** y **Crear cuenta**. Cualquier persona puede registrarse con usuario y contraseña (mínimo 6 caracteres); las cuentas viven en el `localStorage` del navegador y la contraseña se guarda como hash SHA-256 con sal aleatoria — nunca en texto plano. La cuenta administradora viene creada de fábrica: usuario **`admin`**, contraseña **`@admincodigo`**.
+
+Solo el administrador puede:
+
+- **Configurar la IA** («IA · API key»): para el resto de cuentas y para visitantes anónimos el botón no aparece; si intentan abrir el panel por otra vía, se les pide iniciar sesión con un aviso claro.
+- **Administrar usuarios** (botón «Usuarios»): ver las cuentas registradas con su fecha de creación y eliminarlas. La cuenta `admin` no se puede eliminar y su nombre está reservado.
+
+Al cerrar sesión, los botones de configuración desaparecen de inmediato. Nota honesta: al ser un sitio estático sin servidor, este control de acceso vive en el navegador — organiza la experiencia y evita que otros usuarios cambien la configuración desde la interfaz, pero no es seguridad criptográfica frente a quien edite el código fuente o use las herramientas de desarrollador.
 
 ## Notas
 
