@@ -2,6 +2,8 @@
 
 Sitio estático de una sola página con el texto íntegro del **Código Municipal de Costa Rica (Ley N.º 7794, con reformas hasta abril de 2026)**: 204 artículos (193 vigentes), comentarios oficiales del IFAM (edición febrero 2024, doc. 24-0050) y pronunciamientos de la Procuraduría General de la República. Incluye búsqueda con IA por API key, tema metálico claro/oscuro, tamaño de letra ajustable en tres niveles, guías temáticas ciudadanas con glosario municipal, favoritos e historial de búsquedas, instalación como PWA, cuentas de usuario con cuenta administradora y una app Android WebView generada desde el mismo HTML.
 
+**Novedades v3 (diciembre 2026)** — 19 mejoras nuevas en una sola versión: escuchar artículos en voz alta (Web Speech API), modo lectura serena (serif) y contraste alto con preferencias persistentes, índice alfabético de temas (193 temas en A–Z), notas personales por artículo, respaldo/restauración de datos (favoritos, notas, historial, lecturas y preferencias), estadística local de artículos más consultados, FAQ ciudadana con 12 respuestas citadas del código, artículo del día, comparador de artículos lado a lado, búsqueda avanzada (por título y solo con comentario IFAM), código QR por artículo, botón de reporte de errores, compartir por WhatsApp, navegación artículo anterior/siguiente con migas de pan e impresión de guías o favoritos en PDF. Además: `sitemap.xml`, `robots.txt`, página 404 amigable, imagen para redes sociales y validación automática con GitHub Actions en cada push.
+
 **Demo de publicación**: el paquete listo para arrastrar a [Netlify Drop](https://app.netlify.com/drop) está en `scripts/netlify-build/`.
 
 ## Estructura del repositorio
@@ -16,6 +18,9 @@ scripts/netlify-build/  Paquete de despliegue (index.html + PWA + _headers)
 docs/                   Copia publicada del sitio (la sirve GitHub Pages)
 scripts/github-pages.yml  Workflow opcional de despliegue automático en Pages
 scripts/test_sha256_fallback.js  Prueba del hash de contraseñas contra Node
+scripts/validate_site.py  Validación sin dependencias del sitio publicado (se usa en CI)
+.github/workflows/validar.yml  CI: valida estructura, datos y sintaxis JS en cada push
+docs/sitemap.xml, docs/robots.txt, docs/404.html  SEO y página de error
 scripts/mock_ai_server.py  Servidor mock de IA para pruebas locales
 scripts/extract_*.py    Utilidades de migración (extracción desde el PDF/SINALEVI)
 android-build/app/      Fuente de la app Android (WebView): manifiesto, res/ y Java

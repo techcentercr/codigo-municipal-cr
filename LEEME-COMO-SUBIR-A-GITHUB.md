@@ -13,6 +13,7 @@ Este paquete contiene el sitio completo del **Código Municipal de Costa Rica** 
 | `android-build/` | Fuentes de la app Android WebView. |
 | `.gitignore` | Excluye archivos locales que no deben subirse. |
 | `LEEME-COMO-SUBIR-A-GITHUB.md` | Esta guía. |
+| `.github/workflows/` | Validación automática del sitio en cada push (GitHub Actions). |
 
 ## Paso 1 — Crear el repositorio
 
